@@ -8,7 +8,7 @@
   :root {
     --bg1:#0b2a44; --bg2:#020c18; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
     --fg:#e8f4ff; --muted:#8fb0c9; --accent:#4cc9f0;
-    --t0:#7aa2c4; --t1:#4cc9f0; --t2:#80ed99; --t3:#ffd166; --t4:#ff6b9d;
+    --t0:#9aa0a6; --t1:#7dd3fc; --t2:#ef4444; --t3:#a855f7; --t4:#facc15;   /* gray, light blue, red, purple, yellow */
   }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; color:var(--fg); font-family:system-ui,-apple-system,sans-serif;
@@ -39,6 +39,7 @@
            color:#021; font-weight:600; }
   .t0{background:var(--t0)} .t1{background:var(--t1)} .t2{background:var(--t2)}
   .t3{background:var(--t3)} .t4{background:var(--t4)}
+  .t2, .t3 { color:#fff; }   /* white text on the darker red and purple badges */
   .result { font-size:2rem; margin:0 0 6px; }
   .row { display:grid; grid-template-columns:1.2fr 1.2fr 1fr auto; gap:6px; margin-bottom:6px; }
   .row input, .row select { width:100%; min-width:0; }
@@ -60,7 +61,39 @@
   .burst i { position:absolute; left:50%; top:60px; width:8px; height:8px; border-radius:50%;
              animation:burst .9s ease-out forwards; }
   @keyframes burst { to { transform:translate(var(--dx),var(--dy)) scale(.2); opacity:0; } }
-  @media (max-width:520px){ .row { grid-template-columns:1fr 1fr; } }
+  .badge .bi { display:inline-block; margin-right:5px; vertical-align:middle; }
+  .badge .bi img { height:1.2em; width:1.2em; object-fit:contain; vertical-align:middle; }
+  .row { grid-template-columns:1.1fr 1fr 1fr 1.5fr auto; align-items:center; }
+  .iconcell { display:flex; gap:4px; align-items:center; min-width:0; }
+  .iconcell .prev { width:34px; height:34px; flex:none; display:grid; place-items:center; font-size:1.4rem;
+                    background:rgba(0,0,0,.3); border-radius:8px; overflow:hidden; }
+  .iconcell .prev img { width:100%; height:100%; object-fit:contain; }
+  .iconcell input { flex:1; }
+  .iconcell button { padding:6px 8px; }
+
+  /* ---- big full-screen celebration ---- */
+  .fx { position:fixed; inset:0; z-index:50; pointer-events:none; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; gap:6px; animation:fxout .5s 2.6s forwards; overflow:hidden; }
+  .fx canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .fx .flash { position:absolute; inset:0; opacity:0; animation:flash 1.1s ease-out;
+               background:radial-gradient(circle at center, var(--c) 0%, transparent 70%); }
+  .fx .ring { position:absolute; width:40vmin; height:40vmin; border-radius:50%; border:8px solid var(--c);
+              animation:ring 1.3s ease-out both; }
+  .fx .big-icon { position:relative; font-size:min(40vw,240px); line-height:1; display:grid; place-items:center;
+                  filter:drop-shadow(0 0 40px var(--c)); animation:bigpop 1s cubic-bezier(.2,1.6,.4,1) both; }
+  .fx .big-icon img { width:min(40vw,240px); height:min(40vw,240px); object-fit:contain; }
+  .fx .big-pts { position:relative; font-size:min(22vw,140px); font-weight:900; color:#fff; line-height:1;
+                 text-shadow:0 0 25px var(--c), 0 0 60px var(--c); animation:ptsin .6s .2s both; }
+  .fx .tiername { position:relative; font-size:1.3rem; font-weight:800; padding:6px 20px; border-radius:99px;
+                  background:var(--c); color:#021; animation:ptsin .6s .35s both; }
+  .fx.missfx .big-icon { color:#ff5470; animation:bigpop .5s both, shake .5s .5s; }
+  @keyframes flash { 0% { opacity:0; } 15% { opacity:.9; } 100% { opacity:0; } }
+  @keyframes ring { from { transform:scale(0); opacity:1; } to { transform:scale(5); opacity:0; } }
+  @keyframes bigpop { 0% { transform:scale(0) rotate(-200deg); } 100% { transform:scale(1) rotate(0); } }
+  @keyframes ptsin { from { opacity:0; transform:translateY(50px) scale(.6); } to { opacity:1; transform:none; } }
+  @keyframes fxout { to { opacity:0; visibility:hidden; } }
+  main.rumble { animation:shake .5s; }
+  @media (max-width:520px){ .row { grid-template-columns:1fr 1fr; } .iconcell { grid-column:1 / -1; } }
 </style>
 </head>
 <body>
@@ -79,11 +112,12 @@
 <script>
 // ---------- Data ----------
 const TIERS = [
-  { name:"Common",    pts:10  },
-  { name:"(High) Schooler",  pts:30  },
-  { name:"Rare",      pts:50  },
-  { name:"Gio Tier", pts:85  },
-  { name:"One in a Poetryillion", pts:100 },
+  // icon = the default picture for this tier (emoji, or an image URL). Each answer can override it in the Edit tab.
+  { name:"Common",                pts:10,  icon:"📜" },
+  { name:"(High) Schooler",       pts:30,  icon:"✒️" },
+  { name:"Rare",                  pts:50,  icon:"📖" },
+  { name:"Gio Tier",              pts:85,  icon:"🎭" },
+  { name:"One in a Poetryillion", pts:100, icon:"👑" },
 ];
 const SAMPLE = {
   title: "Poetryillion",
@@ -99,7 +133,7 @@ const SAMPLE = {
       {text:"Prolog",aliases:"",tier:4}]},
   ],
 };
-const KEY = "poetryillion-v1";
+const KEY = "poetryillion-v3";
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || structuredClone(SAMPLE); }
 catch (e) { S = structuredClone(SAMPLE); }
@@ -132,13 +166,18 @@ function findAnswer(q, guess) {
   }
   return null;
 }
-const badge = a => `<span class="badge t${a.tier}">${esc(a.text)} · ${TIERS[a.tier].name}</span>`;
+const TCOL = ["#9aa0a6", "#7dd3fc", "#ef4444", "#a855f7", "#facc15"];   // keep in sync with --t0..--t4 in the CSS
+const isImg = s => /^(data:image|https?:\/\/|\.{0,2}\/)/.test(s || "");
+const iconHTML = icon => !icon ? "" : isImg(icon) ? `<img src="${esc(icon)}" alt="">` : `<span>${esc(icon)}</span>`;
+const iconOf = a => a.icon || TIERS[a.tier].icon;
+const badge = a => `<span class="badge t${a.tier}"><span class="bi">${iconHTML(iconOf(a))}</span>${esc(a.text)} · ${TIERS[a.tier].name}</span>`;
 
 // ---------- Play mode ----------
 let mode = "play", qi = 0, depth = 0, timer, left;
 
 function renderPlay() {
   clearInterval(timer);
+  document.querySelectorAll(".fx").forEach(x => x.remove());
   $("title").textContent = S.title;
   const qs = S.questions.filter(q => q.prompt && q.answers.length);
   if (!qs.length) { $("view").innerHTML = `<div class="card">Add a question in Edit mode first.</div>`; return; }
@@ -154,7 +193,7 @@ function renderPlay() {
     </div>`;
   const submit = () => reveal(qs[qi]);
   $("submit").onclick = submit;
-  $("guess").onkeydown = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {
+  $("guess").onkeydown = e => {
     if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); }  // preventDefault stops Enter from also "clicking" Next
   };
   $("guess").focus();
@@ -177,7 +216,7 @@ function reveal(q) {
     <div class="card reveal ${a ? "" : "miss"}">
       <div class="burst" id="burst"></div>
       <p class="result">${a ? `+<span id="pts">0</span> m` : "Missed"}</p>
-      <p>${a ? `<span class="badge pop t${a.tier}">${esc(a.text)} · ${TIERS[a.tier].name}</span>`
+      <p>${a ? badge(a).replace('class="badge ', 'class="badge pop ')
              : `“${esc(guess) || "no answer"}” wasn't on the list.`}</p>
       <div class="gauge"><div class="gfill" id="gfill"></div><div class="krill" id="krill">🦐</div></div>
       <div class="muted">Depth: <span id="dep">${before}</span> m</div>
@@ -196,11 +235,54 @@ function reveal(q) {
     $("gfill").style.width = pct(depth);
     $("krill").style.left = pct(depth);
   }));
-  if (a) {
-    countUp($("pts"), 0, pts);
-    countUp($("dep"), before, depth);
-    if (a.tier >= 2) burst(a.tier, a.tier >= 3 ? 24 : 12);   // rare answers get confetti
+  if (a) { countUp($("pts"), 0, pts); countUp($("dep"), before, depth); }
+  celebrate(a, pts);   // big full-screen animation
+}
+
+function celebrate(a, pts) {
+  document.querySelectorAll(".fx").forEach(x => x.remove());
+  const hit = !!a, tier = hit ? a.tier : 0, col = hit ? TCOL[tier] : "#ff5470";
+  const fx = document.createElement("div");
+  fx.className = "fx" + (hit ? "" : " missfx");
+  fx.style.setProperty("--c", col);
+  if (!hit) fx.style.animationDelay = "1.1s";
+  fx.innerHTML = `
+    <div class="flash"></div>
+    <div class="ring"></div><div class="ring" style="animation-delay:.2s"></div><div class="ring" style="animation-delay:.4s"></div>
+    <canvas></canvas>
+    <div class="big-icon">${hit ? iconHTML(iconOf(a)) : "✖"}</div>
+    <div class="big-pts">${hit ? `+<span class="bp">0</span>` : "MISSED"}</div>
+    ${hit ? `<div class="tiername">${esc(TIERS[tier].name)}</div>` : ""}`;
+  document.body.appendChild(fx);
+  if (hit) {
+    countUp(fx.querySelector(".bp"), 0, pts, 800);
+    confetti(fx.querySelector("canvas"), tier, col);
+    if (tier >= 3) { const m = document.querySelector("main"); m.classList.add("rumble"); setTimeout(() => m.classList.remove("rumble"), 600); }
   }
+  setTimeout(() => fx.remove(), hit ? 3200 : 1700);
+}
+
+function confetti(cv, tier, col) {
+  const W = cv.width = innerWidth, H = cv.height = innerHeight, ctx = cv.getContext("2d");
+  const pal = [col, "#ffffff", "#ffd166", "#ff6b9d", "#4cc9f0", "#80ed99"];
+  const n = [50, 90, 150, 230, 340][tier];                 // rarer answer = more confetti
+  const ps = Array.from({ length: n }, () => {
+    const ang = Math.random() * Math.PI * 2, sp = 5 + Math.random() * (8 + tier * 3);
+    return { x: W / 2, y: H / 2, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 4,
+             w: 6 + Math.random() * 8, h: 4 + Math.random() * 8, r: Math.random() * 6,
+             vr: (Math.random() - .5) * .4, c: pal[Math.random() * pal.length | 0] };
+  });
+  const t0 = performance.now();
+  (function frame(t) {
+    const el = t - t0; ctx.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      p.vy += .22; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.max(0, 1 - el / 3000); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    }
+    if (el < 3000 && cv.isConnected) requestAnimationFrame(frame);
+  })(t0);
 }
 
 function countUp(el, from, to, ms = 900) {
@@ -254,7 +336,7 @@ function renderEdit() {
           <input data-q="${i}" data-f="prompt" value="${esc(q.prompt)}" placeholder="Prompt, e.g. Name a fruit" style="flex:1">
           <button data-act="delq" data-q="${i}">Delete</button>
         </div>
-        <div class="muted" style="margin-bottom:6px">Answer · alternate spellings (comma separated) · rarity</div>
+        <div class="muted" style="margin-bottom:6px">Answer · alternate spellings (comma separated) · rarity · icon (emoji, image URL, or 📁 upload; blank = tier default)</div>
         ${q.answers.map((a, j) => `
           <div class="row">
             <input data-q="${i}" data-a="${j}" data-f="text" value="${esc(a.text)}" placeholder="Answer">
@@ -262,6 +344,12 @@ function renderEdit() {
             <select data-q="${i}" data-a="${j}" data-f="tier">
               ${TIERS.map((t, k) => `<option value="${k}" ${a.tier===k?"selected":""}>${t.name} (${t.pts})</option>`).join("")}
             </select>
+            <div class="iconcell">
+              <span class="prev">${iconHTML(iconOf(a))}</span>
+              <input data-q="${i}" data-a="${j}" data-f="icon" value="${a.icon && a.icon.startsWith("data:") ? "" : esc(a.icon || "")}"
+                     placeholder="${a.icon && a.icon.startsWith("data:") ? "image uploaded" : "emoji or image URL"}">
+              <button data-act="upload" data-q="${i}" data-a="${j}" title="Upload an image">📁</button>
+            </div>
             <button data-act="dela" data-q="${i}" data-a="${j}">✕</button>
           </div>`).join("")}
         <button data-act="adda" data-q="${i}">+ Add answer</button>
@@ -297,6 +385,7 @@ function setField(el) {
 document.addEventListener("click", e => {
   const act = e.target.dataset.act; if (!act) return;
   const i = +e.target.dataset.q, j = +e.target.dataset.a;
+  if (act === "upload") { pickImage(i, j); return; }
   if (act === "addq") S.questions.push({ prompt:"", answers:[{text:"",aliases:"",tier:0}] });
   if (act === "delq") S.questions.splice(i, 1);
   if (act === "adda") S.questions[i].answers.push({ text:"", aliases:"", tier:0 });
@@ -309,6 +398,23 @@ document.addEventListener("click", e => {
   }
   save(); renderEdit();
 });
+
+function pickImage(i, j) {
+  const f = document.createElement("input"); f.type = "file"; f.accept = "image/*";
+  f.onchange = () => {
+    const file = f.files[0]; if (!file) return;
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {                       // shrink to 128px so saved data stays small
+      const s = 128, c = document.createElement("canvas"); c.width = c.height = s;
+      const r = Math.min(s / img.width, s / img.height), w = img.width * r, h = img.height * r;
+      c.getContext("2d").drawImage(img, (s - w) / 2, (s - h) / 2, w, h);
+      S.questions[i].answers[j].icon = c.toDataURL("image/png");
+      save(); renderEdit(); URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  };
+  f.click();
+}
 
 // ---------- Nav + background ----------
 function go(m) {
