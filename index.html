@@ -154,7 +154,7 @@ function renderPlay() {
     </div>`;
   const submit = () => reveal(qs[qi]);
   $("submit").onclick = submit;
-  $("guess").onkeydown = e => {
+  $("guess").onkeydown = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {   if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); } }; = e => {
     if (e.key === "Enter") { e.preventDefault(); if (!e.repeat) submit(); }  // preventDefault stops Enter from also "clicking" Next
   };
   $("guess").focus();
