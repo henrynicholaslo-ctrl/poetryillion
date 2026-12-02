@@ -93,7 +93,29 @@
   @keyframes ptsin { from { opacity:0; transform:translateY(50px) scale(.6); } to { opacity:1; transform:none; } }
   @keyframes fxout { to { opacity:0; visibility:hidden; } }
   main.rumble { animation:shake .5s; }
-  @media (max-width:520px){ .row { grid-template-columns:1fr 1fr; } .iconcell { grid-column:1 / -1; } }
+  /* ---- vertical dive layout ---- */
+  .dive { display:grid; grid-template-columns:64px 1fr; gap:18px; }
+  .vcol { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .vlabel { font-size:.75rem; color:var(--muted); white-space:nowrap; }
+  .vtrack { position:relative; flex:1; min-height:300px; width:16px; background:rgba(255,255,255,.1); border-radius:8px; }
+  .vfill { position:absolute; top:0; left:0; right:0; height:0; border-radius:8px;
+           background:linear-gradient(180deg,var(--t1),var(--t3)); transition:height 1.1s cubic-bezier(.2,.8,.2,1); }
+  .vkrill { position:absolute; left:50%; top:0; font-size:1.6rem; transform:translate(-50%,-50%);
+            transition:top 1.1s cubic-bezier(.2,.8,.2,1); }
+  .dive .main { min-width:0; }
+  .alist { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .arow { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:12px;
+          background:rgba(255,255,255,.05); border-left:6px solid var(--rc); }
+  .arow .ai { width:34px; height:34px; flex:none; display:grid; place-items:center; font-size:1.5rem; }
+  .arow .ai img { width:100%; height:100%; object-fit:contain; }
+  .arow .an { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+  .arow .aname { font-weight:600; overflow-wrap:break-word; max-width:100%; }
+  .arow .at { font-size:.75rem; font-weight:700; padding:2px 10px; border-radius:99px; color:#021; white-space:nowrap; }
+  .arow .ap { font-weight:800; min-width:44px; text-align:right; }
+  .arow.me { background:rgba(255,255,255,.14); box-shadow:0 0 0 2px var(--rc), 0 0 18px var(--rc);
+             animation:pop .5s .25s ease-out both; }
+  @media (max-width:520px){ .row { grid-template-columns:1fr 1fr; } .iconcell { grid-column:1 / -1; }
+                            .dive { grid-template-columns:48px 1fr; gap:12px; } }
 </style>
 </head>
 <body>
@@ -113,7 +135,7 @@
 // ---------- Data ----------
 const TIERS = [
   // icon = the default picture for this tier (emoji, or an image URL). Each answer can override it in the Edit tab.
-  { name:"Common",                pts:10,  icon:"📜" },
+  { name:"Plankton",              pts:10,  icon:"📜" },
   { name:"(High) Schooler",       pts:30,  icon:"✒️" },
   { name:"Rare",                  pts:50,  icon:"📖" },
   { name:"Gio Tier",              pts:85,  icon:"🎭" },
@@ -172,6 +194,25 @@ const iconHTML = icon => !icon ? "" : isImg(icon) ? `<img src="${esc(icon)}" alt
 const iconOf = a => a.icon || TIERS[a.tier].icon;
 const badge = a => `<span class="badge t${a.tier}"><span class="bi">${iconHTML(iconOf(a))}</span>${esc(a.text)} · ${TIERS[a.tier].name}</span>`;
 
+// ---------- Vertical depth gauge + answer rows ----------
+const maxDepth = () => S.questions.filter(x => x.prompt && x.answers.length).length * 100 || 100;
+const pctOf = d => Math.min(100, d / maxDepth() * 100) + "%";
+const gauge = d => `
+  <div class="vcol">
+    <div class="vlabel">0 m</div>
+    <div class="vtrack">
+      <div class="vfill" id="vfill" style="height:${pctOf(d)}"></div>
+      <div class="vkrill" id="vkrill" style="top:${pctOf(d)}">🦐</div>
+    </div>
+    <div class="vlabel">${maxDepth()} m</div>
+  </div>`;
+const answerRow = (a, me) => `
+  <div class="arow${me ? " me" : ""}" style="--rc:${TCOL[a.tier]}">
+    <span class="ai">${iconHTML(iconOf(a))}</span>
+    <span class="an"><span class="aname">${esc(a.text)}</span><span class="at t${a.tier}">${esc(TIERS[a.tier].name)}</span></span>
+    <span class="ap">${TIERS[a.tier].pts}</span>
+  </div>`;
+
 // ---------- Play mode ----------
 let mode = "play", qi = 0, depth = 0, timer, left;
 
@@ -185,11 +226,16 @@ function renderPlay() {
   left = S.seconds;
   $("view").innerHTML = `
     <div class="card">
-      <div class="muted">Question ${qi+1} of ${qs.length} · Depth ${depth} m</div>
-      <div class="bar"><div id="fill" style="width:100%"></div></div>
-      <div class="prompt">${esc(qs[qi].prompt)}</div>
-      <input id="guess" class="big" placeholder="Type your answer…" autocomplete="off">
-      <div class="toolbar"><button id="submit" class="primary">Submit</button></div>
+      <div class="dive">
+        ${gauge(depth)}
+        <div class="main">
+          <div class="muted">Question ${qi+1} of ${qs.length} · Depth ${depth} m</div>
+          <div class="bar"><div id="fill" style="width:100%"></div></div>
+          <div class="prompt">${esc(qs[qi].prompt)}</div>
+          <input id="guess" class="big" placeholder="Type your answer…" autocomplete="off">
+          <div class="toolbar"><button id="submit" class="primary">Submit</button></div>
+        </div>
+      </div>
     </div>`;
   const submit = () => reveal(qs[qi]);
   $("submit").onclick = submit;
@@ -211,29 +257,28 @@ function reveal(q) {
   const pts = a ? TIERS[a.tier].pts : 0;
   const before = depth;
   depth += pts;
-  const maxDepth = S.questions.filter(x => x.prompt && x.answers.length).length * 100;
+  const sorted = [...q.answers].sort((x, y) => x.tier - y.tier);   // plankton first, rarest last
   $("view").innerHTML = `
     <div class="card reveal ${a ? "" : "miss"}">
-      <div class="burst" id="burst"></div>
-      <p class="result">${a ? `+<span id="pts">0</span> m` : "Missed"}</p>
-      <p>${a ? badge(a).replace('class="badge ', 'class="badge pop ')
-             : `“${esc(guess) || "no answer"}” wasn't on the list.`}</p>
-      <div class="gauge"><div class="gfill" id="gfill"></div><div class="krill" id="krill">🦐</div></div>
-      <div class="muted">Depth: <span id="dep">${before}</span> m</div>
-      <p class="muted">All answers for this prompt:</p>
-      <div>${q.answers.map(badge).join("")}</div>
-      <div class="toolbar"><button id="next" class="primary">Next</button></div>
+      <div class="dive">
+        ${gauge(before)}
+        <div class="main">
+          <p class="result">${a ? `+<span id="pts">0</span> m` : "Missed"}</p>
+          ${a ? "" : `<p>“${esc(guess) || "no answer"}” wasn't on the list.</p>`}
+          <div class="muted">Depth: <span id="dep">${before}</span> m</div>
+          <p class="muted">All answers for this prompt:</p>
+          <div class="alist">${sorted.map(x => answerRow(x, x === a)).join("")}</div>
+          <div class="toolbar"><button id="next" class="primary">Next</button></div>
+        </div>
+      </div>
     </div>`;
   $("next").onclick = () => { qi++; renderPlay(); };
   setTimeout(() => { const n = $("next"); if (n) n.focus(); }, 400);   // small delay so a held/double Enter can't skip the result
 
-  // --- animations ---
-  const pct = d => Math.min(100, d / maxDepth * 100) + "%";
-  $("gfill").style.width = pct(before);
-  $("krill").style.left = pct(before);
+  // --- animations: the krill sinks down the vertical gauge ---
   requestAnimationFrame(() => requestAnimationFrame(() => {   // let the start position paint first
-    $("gfill").style.width = pct(depth);
-    $("krill").style.left = pct(depth);
+    $("vfill").style.height = pctOf(depth);
+    $("vkrill").style.top = pctOf(depth);
   }));
   if (a) { countUp($("pts"), 0, pts); countUp($("dep"), before, depth); }
   celebrate(a, pts);   // big full-screen animation
