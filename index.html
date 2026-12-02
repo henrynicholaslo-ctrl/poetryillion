@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Dive Trivia</title>
+<style>
+  :root {
+    --bg1:#0b2a44; --bg2:#020c18; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+    --fg:#e8f4ff; --muted:#8fb0c9; --accent:#4cc9f0;
+    --t0:#7aa2c4; --t1:#4cc9f0; --t2:#80ed99; --t3:#ffd166; --t4:#ff6b9d;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; color:var(--fg); font-family:system-ui,-apple-system,sans-serif;
+         background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed; padding:20px; }
+  .bubbles span { position:fixed; bottom:-20px; width:10px; height:10px; border-radius:50%;
+         background:rgba(255,255,255,.12); animation:rise 14s linear infinite; pointer-events:none; }
+  @keyframes rise { to { transform:translateY(-110vh); } }
+  main { max-width:640px; margin:0 auto; position:relative; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  header h1 { margin:0; font-size:1.4rem; }
+  nav button { margin-left:6px; }
+  button, select, input { font:inherit; }
+  button { background:var(--card); color:var(--fg); border:1px solid var(--line); padding:8px 14px;
+           border-radius:10px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#032; border:0; font-weight:600; }
+  button.active { border-color:var(--accent); color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px;
+          margin-bottom:14px; backdrop-filter:blur(6px); }
+  input, select { background:rgba(0,0,0,.3); color:var(--fg); border:1px solid var(--line);
+                  border-radius:8px; padding:9px 10px; }
+  input.big { width:100%; font-size:1.2rem; padding:14px; }
+  .bar { height:8px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; margin:10px 0 18px; }
+  .bar div { height:100%; background:var(--accent); transition:width 1s linear; }
+  .prompt { font-size:1.4rem; margin:8px 0 16px; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:.8rem; margin:3px 4px 3px 0;
+           color:#021; font-weight:600; }
+  .t0{background:var(--t0)} .t1{background:var(--t1)} .t2{background:var(--t2)}
+  .t3{background:var(--t3)} .t4{background:var(--t4)}
+  .result { font-size:2rem; margin:0 0 6px; }
+  .row { display:grid; grid-template-columns:1.2fr 1.2fr 1fr auto; gap:6px; margin-bottom:6px; }
+  .row input, .row select { width:100%; min-width:0; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .depth { font-size:2.6rem; font-weight:700; color:var(--accent); }
+  @media (max-width:520px){ .row { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="bubbles"></div>
+<main>
+  <header>
+    <h1 id="title">Deep Dive Trivia</h1>
+    <nav>
+      <button id="navPlay" class="active">Play</button>
+      <button id="navEdit">Edit</button>
+    </nav>
+  </header>
+  <div id="view"></div>
+</main>
+
+<script>
+// ---------- Data ----------
+const TIERS = [
+  { name:"Common",    pts:10  },
+  { name:"Uncommon",  pts:25  },
+  { name:"Rare",      pts:50  },
+  { name:"Very rare", pts:75  },
+  { name:"Legendary", pts:100 },
+];
+const SAMPLE = {
+  title: "Deep Dive Trivia",
+  seconds: 20,
+  questions: [
+    { prompt:"Name a country in Africa", answers:[
+      {text:"Nigeria",aliases:"",tier:0},{text:"Egypt",aliases:"",tier:0},
+      {text:"Kenya",aliases:"",tier:1},{text:"Eritrea",aliases:"",tier:3},
+      {text:"Eswatini",aliases:"Swaziland",tier:4}]},
+    { prompt:"Name a programming language", answers:[
+      {text:"Python",aliases:"",tier:0},{text:"JavaScript",aliases:"JS",tier:0},
+      {text:"Rust",aliases:"",tier:1},{text:"Haskell",aliases:"",tier:3},
+      {text:"Prolog",aliases:"",tier:4}]},
+  ],
+};
+const KEY = "deep-dive-trivia-v1";
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || structuredClone(SAMPLE); }
+catch (e) { S = structuredClone(SAMPLE); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.toLowerCase().trim().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ");
+
+function lev(a, b) {
+  const d = Array.from({length:a.length+1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function findAnswer(q, guess) {
+  const g = norm(guess);
+  if (!g) return null;
+  for (const a of q.answers) {
+    const names = [a.text, ...String(a.aliases).split(",")].map(norm).filter(Boolean);
+    if (names.includes(g)) return a;
+  }
+  // forgive one typo on longer answers
+  for (const a of q.answers) {
+    const n = norm(a.text);
+    if (n.length > 4 && lev(n, g) <= 1) return a;
+  }
+  return null;
+}
+const badge = a => `<span class="badge t${a.tier}">${esc(a.text)} · ${TIERS[a.tier].name}</span>`;
+
+// ---------- Play mode ----------
+let mode = "play", qi = 0, depth = 0, timer, left;
+
+function renderPlay() {
+  clearInterval(timer);
+  $("title").textContent = S.title;
+  const qs = S.questions.filter(q => q.prompt && q.answers.length);
+  if (!qs.length) { $("view").innerHTML = `<div class="card">Add a question in Edit mode first.</div>`; return; }
+  if (qi >= qs.length) return showEnd();
+  left = S.seconds;
+  $("view").innerHTML = `
+    <div class="card">
+      <div class="muted">Question ${qi+1} of ${qs.length} · Depth ${depth} m</div>
+      <div class="bar"><div id="fill" style="width:100%"></div></div>
+      <div class="prompt">${esc(qs[qi].prompt)}</div>
+      <input id="guess" class="big" placeholder="Type your answer…" autocomplete="off">
+      <div class="toolbar"><button id="submit" class="primary">Submit</button></div>
+    </div>`;
+  const submit = () => reveal(qs[qi]);
+  $("submit").onclick = submit;
+  $("guess").onkeydown = e => { if (e.key === "Enter") submit(); };
+  $("guess").focus();
+  timer = setInterval(() => {
+    left--;
+    $("fill").style.width = (left / S.seconds * 100) + "%";
+    if (left <= 0) submit();
+  }, 1000);
+}
+
+function reveal(q) {
+  clearInterval(timer);
+  const guess = $("guess").value;
+  const a = findAnswer(q, guess);
+  const pts = a ? TIERS[a.tier].pts : 0;
+  depth += pts;
+  $("view").innerHTML = `
+    <div class="card">
+      <p class="result">${a ? "+" + pts + " m" : "Missed"}</p>
+      <p>${a ? `<span class="badge t${a.tier}">${esc(a.text)} · ${TIERS[a.tier].name}</span>`
+             : `“${esc(guess) || "no answer"}” wasn't on the list.`}</p>
+      <p class="muted">All answers for this prompt:</p>
+      <div>${q.answers.map(badge).join("")}</div>
+      <div class="toolbar"><button id="next" class="primary">Next</button></div>
+    </div>`;
+  $("next").onclick = () => { qi++; renderPlay(); };
+  $("next").focus();
+}
+
+function showEnd() {
+  const verdict = depth > 150 ? "Abyssal explorer" : depth > 60 ? "Deep diver" : "Surface swimmer";
+  $("view").innerHTML = `
+    <div class="card" style="text-align:center">
+      <div class="muted">You reached</div>
+      <div class="depth">${depth} m</div>
+      <p>${verdict}</p>
+      <button id="again" class="primary">Dive again</button>
+    </div>`;
+  $("again").onclick = () => { qi = 0; depth = 0; renderPlay(); };
+}
+
+// ---------- Edit mode ----------
+function renderEdit() {
+  clearInterval(timer);
+  $("title").textContent = "Editor";
+  $("view").innerHTML = `
+    <div class="card">
+      <div class="muted">Game title</div>
+      <input id="gtitle" value="${esc(S.title)}" style="width:100%;margin:4px 0 10px">
+      <div class="muted">Seconds per question</div>
+      <input id="gsecs" type="number" min="5" max="120" value="${S.seconds}" style="width:100px;margin-top:4px">
+    </div>
+    ${S.questions.map((q, i) => `
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input data-q="${i}" data-f="prompt" value="${esc(q.prompt)}" placeholder="Prompt, e.g. Name a fruit" style="flex:1">
+          <button data-act="delq" data-q="${i}">Delete</button>
+        </div>
+        <div class="muted" style="margin-bottom:6px">Answer · alternate spellings (comma separated) · rarity</div>
+        ${q.answers.map((a, j) => `
+          <div class="row">
+            <input data-q="${i}" data-a="${j}" data-f="text" value="${esc(a.text)}" placeholder="Answer">
+            <input data-q="${i}" data-a="${j}" data-f="aliases" value="${esc(a.aliases)}" placeholder="aliases">
+            <select data-q="${i}" data-a="${j}" data-f="tier">
+              ${TIERS.map((t, k) => `<option value="${k}" ${a.tier===k?"selected":""}>${t.name} (${t.pts})</option>`).join("")}
+            </select>
+            <button data-act="dela" data-q="${i}" data-a="${j}">✕</button>
+          </div>`).join("")}
+        <button data-act="adda" data-q="${i}">+ Add answer</button>
+      </div>`).join("")}
+    <div class="toolbar">
+      <button data-act="addq" class="primary">+ Add question</button>
+      <button data-act="export">Export JSON</button>
+      <label><button onclick="this.nextElementSibling.click()">Import JSON</button>
+        <input id="imp" type="file" accept=".json" style="display:none"></label>
+      <button data-act="reset">Reset to sample</button>
+    </div>`;
+  $("imp").onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => { try { S = JSON.parse(t); save(); renderEdit(); } catch (err) { alert("Invalid file"); } });
+  };
+}
+
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "gtitle") { S.title = el.value; save(); return; }
+  if (el.id === "gsecs") { S.seconds = Math.max(5, +el.value || 20); save(); return; }
+  if (el.dataset.f) setField(el);
+});
+document.addEventListener("change", e => { if (e.target.dataset.f === "tier") setField(e.target); });
+
+function setField(el) {
+  const q = S.questions[+el.dataset.q], f = el.dataset.f;
+  if (f === "prompt") q.prompt = el.value;
+  else q.answers[+el.dataset.a][f] = f === "tier" ? +el.value : el.value;
+  save();
+}
+
+document.addEventListener("click", e => {
+  const act = e.target.dataset.act; if (!act) return;
+  const i = +e.target.dataset.q, j = +e.target.dataset.a;
+  if (act === "addq") S.questions.push({ prompt:"", answers:[{text:"",aliases:"",tier:0}] });
+  if (act === "delq") S.questions.splice(i, 1);
+  if (act === "adda") S.questions[i].answers.push({ text:"", aliases:"", tier:0 });
+  if (act === "dela") S.questions[i].answers.splice(j, 1);
+  if (act === "reset" && confirm("Replace everything with the sample?")) S = structuredClone(SAMPLE);
+  if (act === "export") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type:"application/json"}));
+    a.download = "trivia.json"; a.click(); return;
+  }
+  save(); renderEdit();
+});
+
+// ---------- Nav + background ----------
+function go(m) {
+  mode = m;
+  $("navPlay").classList.toggle("active", m === "play");
+  $("navEdit").classList.toggle("active", m === "edit");
+  if (m === "play") { qi = 0; depth = 0; renderPlay(); } else renderEdit();
+}
+$("navPlay").onclick = () => go("play");
+$("navEdit").onclick = () => go("edit");
+
+$(".bubbles" && "view"); // no-op safeguard
+document.querySelector(".bubbles").innerHTML = Array.from({length:14}, () =>
+  `<span style="left:${Math.random()*100}%;animation-delay:${-Math.random()*14}s;` +
+  `width:${6+Math.random()*12}px;height:${6+Math.random()*12}px"></span>`).join("");
+
+go("play");
+</script>
+</body>
+</html>
