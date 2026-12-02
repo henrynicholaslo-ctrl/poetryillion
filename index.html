@@ -151,11 +151,11 @@ const SAMPLE = {
       {text:"Caesura",aliases:"",tier:4}]},
     { prompt:"test question", answers:[
       {text:"0",aliases:"",tier:0},
-      {text:"1",aliases:"",tier:1},{text:"2",aliases:"",tier:2},{text:"3",aliases:"",tier:3}
+      {text:"1",aliases:"",tier:1},{text:"2",aliases:"",tier:2},{text:"3",aliases:"",tier:3},
       {text:"4",aliases:"",tier:4}]},
   ],
 };
-const KEY = "poetryillion-v3";
+const KEY = "poetryillion-v4";
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || structuredClone(SAMPLE); }
 catch (e) { S = structuredClone(SAMPLE); }
