@@ -145,6 +145,9 @@
   button.big { font-size:1.15rem; padding:13px 30px; }
   .err { color:#ff8aa0; font-weight:600; min-height:1.4em; margin-top:8px; }
   input.shake { animation:shake .4s; border-color:#ff5470; }
+  /* ---- light gold glow around the "One in a Poetryillion" picture ---- */
+  .thead .ti img[src*="poetryillion"] { filter:drop-shadow(0 0 3px rgba(255,238,170,.95)) drop-shadow(0 0 8px rgba(255,214,102,.8)); }
+  .fx .big-icon img[src*="poetryillion"] { filter:drop-shadow(0 0 12px rgba(255,238,170,.95)) drop-shadow(0 0 32px rgba(255,214,102,.8)); }
   @media (prefers-reduced-motion: reduce) { .fx .ring, .fx .flash, .start-krill { display:none; } }
   @media (max-width:520px){ .row { grid-template-columns:1fr 1fr; } .iconcell { grid-column:1 / -1; }
                             .dive { grid-template-columns:48px 1fr; gap:12px; } }
@@ -226,28 +229,7 @@ const SAMPLE = {
       {text:"Apostrophe",aliases:"",tier:3},
       {text:"Onomatopoeia",aliases:"",tier:3},
       {text:"Hyperbaton",aliases:"Inversion, Anastrophe",tier:4}]},
-   { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"Symbol",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
-   { prompt:"test question", answers:[
+    { prompt:"test question", answers:[
       {text:"0",aliases:"",tier:0},
       {text:"0",aliases:"",tier:0},
       {text:"0",aliases:"",tier:0},
@@ -289,7 +271,7 @@ const SAMPLE = {
       {text:"3",aliases:"",tier:3},
       {text:"3",aliases:"",tier:3},
       {text:"4",aliases:"",tier:4}]},
-   { prompt:"test question", answers:[
+    { prompt:"test question", answers:[
       {text:"0",aliases:"",tier:0},
       {text:"0",aliases:"",tier:0},
       {text:"0",aliases:"",tier:0},
@@ -310,7 +292,28 @@ const SAMPLE = {
       {text:"3",aliases:"",tier:3},
       {text:"3",aliases:"",tier:3},
       {text:"4",aliases:"",tier:4}]},
-   { prompt:"test question", answers:[
+    { prompt:"test question", answers:[
+      {text:"0",aliases:"",tier:0},
+      {text:"0",aliases:"",tier:0},
+      {text:"0",aliases:"",tier:0},
+      {text:"0",aliases:"Symbol",tier:0},
+      {text:"1",aliases:"",tier:1},
+      {text:"1",aliases:"",tier:1},
+      {text:"1",aliases:"",tier:1},
+      {text:"1",aliases:"",tier:1},
+      {text:"1",aliases:"",tier:1},
+      {text:"1",aliases:"",tier:1},
+      {text:"2",aliases:"",tier:2},
+      {text:"2",aliases:"",tier:2},
+      {text:"2",aliases:"",tier:2},
+      {text:"2",aliases:"",tier:2},
+      {text:"2",aliases:"",tier:2},
+      {text:"3",aliases:"",tier:3},
+      {text:"3",aliases:"",tier:3},
+      {text:"3",aliases:"",tier:3},
+      {text:"3",aliases:"",tier:3},
+      {text:"4",aliases:"",tier:4}]},
+    { prompt:"test question", answers:[
       {text:"0",aliases:"",tier:0},
       {text:"0",aliases:"",tier:0},
       {text:"0",aliases:"",tier:0},
@@ -416,7 +419,7 @@ function renderStart() {
   const n = S.questions.filter(q => q.prompt && q.answers.length).length;
   $("view").innerHTML = `
     <div class="card start">
-      ${imgTag("./poetryillion.png", "logo", `<h2>${esc(S.title)}</h2>`)}
+      <h2>${esc(S.title)}</h2>
       <ol class="howto">
         <li>You get <b>${n} prompts</b>, and <b>${S.seconds} seconds</b> to answer each one.</li>
         <li>Type an answer. The <b>rarer</b> your answer, the more points (meters) you earn.</li>
