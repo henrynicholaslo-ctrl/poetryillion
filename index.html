@@ -129,8 +129,8 @@
   .chip.me { background:var(--rc); font-weight:800; box-shadow:0 0 14px var(--rc); animation:pop .5s .25s ease-out both; }
   /* ---- start screen + invalid answer message ---- */
   .start { text-align:center; }
-  .start { padding:56px 20px 48px; }
-  .start h2 { margin:0 0 28px; font-size:clamp(2.2rem, 9vw, 3.4rem); }
+  .start { padding:32px 20px 28px; }
+  .start h2 { margin:0 0 18px; font-size:clamp(2.2rem, 9vw, 3.4rem); }
   .onstart #title { visibility:hidden; }
   .start-krill { font-size:4rem; animation:bob 2.2s ease-in-out infinite; }
   @keyframes bob { 50% { transform:translateY(14px); } }
@@ -149,10 +149,6 @@
 <main>
   <header>
     <h1 id="title">Poetryillion</h1>
-    <nav>
-      <button id="navPlay" class="active">Play</button>
-      <button id="navEdit">Edit</button>
-    </nav>
   </header>
   <div id="view"></div>
 </main>
@@ -169,7 +165,10 @@ const TIERS = [
 ];
 const SAMPLE = {
   title: "Poetryillion",
-  seconds: 20,
+  seconds: 25,
+  // Questions 3-7 are starter templates: swap in your own poems and answer lists.
+  // tier: 0 Plankton, 1 (High) Schooler, 2 Rare, 3 Gio Tier, 4 One in a Poetryillion
+  // Optional per answer: icon:"🔥" or icon:"./mypicture.png"
   questions: [
     { prompt:"Name a literary device in 'The Author To Her Book'", answers:[
       {text:"Assonance",aliases:"",tier:0},
@@ -221,23 +220,115 @@ const SAMPLE = {
       {text:"Apostrophe",aliases:"",tier:3},
       {text:"Onomatopoeia",aliases:"",tier:3},
       {text:"Hyperbaton",aliases:"Inversion, Anastrophe",tier:4}]},
-    { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
+    { prompt:"Name a literary device in 'Ozymandias'", answers:[
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Irony",aliases:"",tier:0},
+      {text:"Symbolism",aliases:"Symbol",tier:0},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Metaphor",aliases:"",tier:1},
+      {text:"Volta",aliases:"",tier:2},
+      {text:"Hyperbole",aliases:"",tier:2},
+      {text:"Paradox",aliases:"",tier:2},
+      {text:"Personification",aliases:"",tier:2},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Synecdoche",aliases:"",tier:3},
+      {text:"Frame Narrative",aliases:"Frame Story, Framing Device",tier:3},
+      {text:"Apostrophe",aliases:"",tier:3},
+      {text:"Sibilance",aliases:"",tier:3},
+      {text:"Ekphrasis",aliases:"Ekphrastic",tier:4}]},
+    { prompt:"Name a literary device in 'Sonnet 130'", answers:[
+      {text:"Simile",aliases:"",tier:0},
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Hyperbole",aliases:"",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Irony",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Satire",aliases:"",tier:1},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Volta",aliases:"",tier:2},
+      {text:"Couplet",aliases:"Rhyming Couplet",tier:2},
+      {text:"Parody",aliases:"",tier:2},
+      {text:"Antithesis",aliases:"",tier:2},
+      {text:"Paradox",aliases:"",tier:2},
+      {text:"Petrarchan Conceit",aliases:"Conceit",tier:3},
+      {text:"Iambic Pentameter",aliases:"Pentameter",tier:3},
+      {text:"Caesura",aliases:"",tier:3},
+      {text:"Blazon",aliases:"",tier:3},
+      {text:"Anti-blazon",aliases:"Antiblazon, Anti blazon",tier:4}]},
+    { prompt:"Name a literary device in 'Because I could not stop for Death'", answers:[
+      {text:"Personification",aliases:"",tier:0},
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Symbolism",aliases:"Symbol",tier:0},
+      {text:"Repetition",aliases:"",tier:0},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Irony",aliases:"",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Paradox",aliases:"",tier:2},
+      {text:"Euphemism",aliases:"",tier:2},
+      {text:"Extended Metaphor",aliases:"Conceit",tier:2},
+      {text:"Anaphora",aliases:"",tier:2},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Slant Rhyme",aliases:"Near Rhyme, Half Rhyme, Imperfect Rhyme",tier:3},
+      {text:"Allegory",aliases:"",tier:3},
+      {text:"Dashes",aliases:"Em Dash, Dash",tier:3},
+      {text:"Common Meter",aliases:"Ballad Meter, Hymn Meter, Common Measure",tier:4}]},
+    { prompt:"Name a literary device in 'Dulce et Decorum Est'", answers:[
+      {text:"Simile",aliases:"",tier:0},
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Irony",aliases:"",tier:1},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Repetition",aliases:"",tier:1},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Onomatopoeia",aliases:"",tier:2},
+      {text:"Pathos",aliases:"",tier:2},
+      {text:"Hyperbole",aliases:"",tier:2},
+      {text:"Sibilance",aliases:"",tier:2},
+      {text:"Allusion",aliases:"",tier:3},
+      {text:"Apostrophe",aliases:"Direct Address",tier:3},
+      {text:"Personification",aliases:"",tier:3},
+      {text:"Epizeuxis",aliases:"",tier:4}]},
+    { prompt:"Name a literary device in 'The Road Not Taken'", answers:[
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Symbolism",aliases:"Symbol",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Repetition",aliases:"",tier:0},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Extended Metaphor",aliases:"Conceit",tier:2},
+      {text:"Allegory",aliases:"",tier:2},
+      {text:"Ambiguity",aliases:"",tier:2},
+      {text:"Irony",aliases:"",tier:2},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Sibilance",aliases:"",tier:3},
+      {text:"Consonance",aliases:"",tier:3},
+      {text:"Assonance",aliases:"",tier:3},
+      {text:"Iambic Tetrameter",aliases:"Tetrameter",tier:4}]},
   ],
 };
-const KEY = "poetryillion-v6";
-let S;
-try { S = JSON.parse(localStorage.getItem(KEY)) || structuredClone(SAMPLE); }
-catch (e) { S = structuredClone(SAMPLE); }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const S = SAMPLE;
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
@@ -304,9 +395,17 @@ function renderStart() {
   document.querySelectorAll(".fx").forEach(x => x.remove());
   document.body.classList.add("onstart");
   qi = 0; depth = 0;
+  const n = S.questions.filter(q => q.prompt && q.answers.length).length;
   $("view").innerHTML = `
     <div class="card start">
       <h2>${esc(S.title)}</h2>
+      <ol class="howto">
+        <li>You get <b>${n} prompts</b>, and <b>${S.seconds} seconds</b> to answer each one.</li>
+        <li>Type an answer. The <b>rarer</b> your answer, the more points (meters) you earn.</li>
+        <li>Not a valid answer? You can <b>try again</b> until time runs out.</li>
+        <li>After each prompt you see every possible answer, grouped by rarity.</li>
+      </ol>
+      <div class="legend">${TIERS.map((t, i) => `<span class="badge t${i}">${esc(t.name)} · ${t.pts}</span>`).join("")}</div>
       <button id="startBtn" class="primary big">Start diving</button>
     </div>`;
   $("startBtn").onclick = () => renderPlay();
@@ -457,7 +556,8 @@ function burst(tier, n) {
 }
 
 function showEnd() {
-  const verdict = depth > 150 ? "Abyssal explorer" : depth > 60 ? "Deep diver" : "Surface swimmer";
+  const frac = depth / maxDepth();
+  const verdict = frac >= 0.65 ? "English Department Award" : frac >= 0.35 ? "AP scholar" : "English is your second language";
   $("view").innerHTML = `
     <div class="card" style="text-align:center">
       <div class="muted">You reached</div>
@@ -469,127 +569,19 @@ function showEnd() {
   countUp($("final"), 0, depth, 1400);
 }
 
-// ---------- Edit mode ----------
-function renderEdit() {
-  clearInterval(timer);
-  document.body.classList.remove("onstart");
-  $("title").textContent = "Editor";
-  $("view").innerHTML = `
-    <div class="card">
-      <div class="muted">Game title</div>
-      <input id="gtitle" value="${esc(S.title)}" style="width:100%;margin:4px 0 10px">
-      <div class="muted">Seconds per question</div>
-      <input id="gsecs" type="number" min="5" max="120" value="${S.seconds}" style="width:100px;margin-top:4px">
-    </div>
-    ${S.questions.map((q, i) => `
-      <div class="card">
-        <div style="display:flex;gap:8px;margin-bottom:10px">
-          <input data-q="${i}" data-f="prompt" value="${esc(q.prompt)}" placeholder="Prompt, e.g. Name a fruit" style="flex:1">
-          <button data-act="delq" data-q="${i}">Delete</button>
-        </div>
-        <div class="muted" style="margin-bottom:6px">Answer · alternate spellings (comma separated) · rarity · icon (emoji, image URL, or 📁 upload; blank = tier default)</div>
-        ${q.answers.map((a, j) => `
-          <div class="row">
-            <input data-q="${i}" data-a="${j}" data-f="text" value="${esc(a.text)}" placeholder="Answer">
-            <input data-q="${i}" data-a="${j}" data-f="aliases" value="${esc(a.aliases)}" placeholder="aliases">
-            <select data-q="${i}" data-a="${j}" data-f="tier">
-              ${TIERS.map((t, k) => `<option value="${k}" ${a.tier===k?"selected":""}>${t.name} (${t.pts})</option>`).join("")}
-            </select>
-            <div class="iconcell">
-              <span class="prev">${iconHTML(iconOf(a))}</span>
-              <input data-q="${i}" data-a="${j}" data-f="icon" value="${a.icon && a.icon.startsWith("data:") ? "" : esc(a.icon || "")}"
-                     placeholder="${a.icon && a.icon.startsWith("data:") ? "image uploaded" : "emoji or image URL"}">
-              <button data-act="upload" data-q="${i}" data-a="${j}" title="Upload an image">📁</button>
-            </div>
-            <button data-act="dela" data-q="${i}" data-a="${j}">✕</button>
-          </div>`).join("")}
-        <button data-act="adda" data-q="${i}">+ Add answer</button>
-      </div>`).join("")}
-    <div class="toolbar">
-      <button data-act="addq" class="primary">+ Add question</button>
-      <button data-act="export">Export JSON</button>
-      <label><button onclick="this.nextElementSibling.click()">Import JSON</button>
-        <input id="imp" type="file" accept=".json" style="display:none"></label>
-      <button data-act="reset">Reset to sample</button>
-    </div>`;
-  $("imp").onchange = e => {
-    const f = e.target.files[0]; if (!f) return;
-    f.text().then(t => { try { S = JSON.parse(t); save(); renderEdit(); } catch (err) { alert("Invalid file"); } });
-  };
-}
-
-document.addEventListener("input", e => {
-  const el = e.target;
-  if (el.id === "gtitle") { S.title = el.value; save(); return; }
-  if (el.id === "gsecs") { S.seconds = Math.max(5, +el.value || 20); save(); return; }
-  if (el.dataset.f) setField(el);
-});
-document.addEventListener("change", e => { if (e.target.dataset.f === "tier") setField(e.target); });
-
-function setField(el) {
-  const q = S.questions[+el.dataset.q], f = el.dataset.f;
-  if (f === "prompt") q.prompt = el.value;
-  else q.answers[+el.dataset.a][f] = f === "tier" ? +el.value : el.value;
-  save();
-}
-
-document.addEventListener("click", e => {
-  const act = e.target.dataset.act; if (!act) return;
-  const i = +e.target.dataset.q, j = +e.target.dataset.a;
-  if (act === "upload") { pickImage(i, j); return; }
-  if (act === "addq") S.questions.push({ prompt:"", answers:[{text:"",aliases:"",tier:0}] });
-  if (act === "delq") S.questions.splice(i, 1);
-  if (act === "adda") S.questions[i].answers.push({ text:"", aliases:"", tier:0 });
-  if (act === "dela") S.questions[i].answers.splice(j, 1);
-  if (act === "reset" && confirm("Replace everything with the sample?")) S = structuredClone(SAMPLE);
-  if (act === "export") {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type:"application/json"}));
-    a.download = "trivia.json"; a.click(); return;
-  }
-  save(); renderEdit();
-});
-
-function pickImage(i, j) {
-  const f = document.createElement("input"); f.type = "file"; f.accept = "image/*";
-  f.onchange = () => {
-    const file = f.files[0]; if (!file) return;
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {                       // shrink to 128px so saved data stays small
-      const s = 128, c = document.createElement("canvas"); c.width = c.height = s;
-      const r = Math.min(s / img.width, s / img.height), w = img.width * r, h = img.height * r;
-      c.getContext("2d").drawImage(img, (s - w) / 2, (s - h) / 2, w, h);
-      S.questions[i].answers[j].icon = c.toDataURL("image/png");
-      save(); renderEdit(); URL.revokeObjectURL(url);
-    };
-    img.src = url;
-  };
-  f.click();
-}
-
 window.addEventListener("error", e => {
   const v = $("view"); if (!v) return;
   v.innerHTML = `<div class="card"><h2>Something went wrong</h2><p class="muted">${esc(e.message || "Unknown error")}</p>
     <button id="restart" class="primary">Back to start</button></div>`;
-  $("restart").onclick = () => go("play");
+  $("restart").onclick = () => renderStart();
 });
 
-// ---------- Nav + background ----------
-function go(m) {
-  mode = m;
-  $("navPlay").classList.toggle("active", m === "play");
-  $("navEdit").classList.toggle("active", m === "edit");
-  if (m === "play") renderStart(); else renderEdit();
-}
-$("navPlay").onclick = () => go("play");
-$("navEdit").onclick = () => go("edit");
-
-$(".bubbles" && "view"); // no-op safeguard
+// ---------- Background + start ----------
 document.querySelector(".bubbles").innerHTML = Array.from({length:14}, () =>
   `<span style="left:${Math.random()*100}%;animation-delay:${-Math.random()*14}s;` +
   `width:${6+Math.random()*12}px;height:${6+Math.random()*12}px"></span>`).join("");
 
-go("play");
+renderStart();
 </script>
 </body>
 </html>
