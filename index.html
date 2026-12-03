@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poetryillion</title>
+<link rel="icon" href="./poetryillion.png">
 <style>
   :root {
     --bg1:#0b2a44; --bg2:#020c18; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
@@ -82,7 +83,7 @@
               animation:ring 1.3s ease-out both; }
   .fx .big-icon { position:relative; font-size:min(40vw,240px); line-height:1; display:grid; place-items:center;
                   filter:drop-shadow(0 0 40px var(--c)); animation:bigpop 1s cubic-bezier(.2,1.6,.4,1) both; }
-  .fx .big-icon img { width:min(40vw,240px); height:min(40vw,240px); object-fit:contain; }
+  .fx .big-icon img { width:min(40vw,220px); height:min(40vw,220px); object-fit:contain; }
   .fx .big-pts { position:relative; font-size:min(22vw,140px); font-weight:900; color:#fff; line-height:1;
                  text-shadow:0 0 25px var(--c), 0 0 60px var(--c); animation:ptsin .6s .2s both; }
   .fx .tiername { position:relative; font-size:1.3rem; font-weight:800; padding:6px 20px; border-radius:99px;
@@ -119,8 +120,13 @@
   .tgroup { margin-top:10px; }
   .thead { display:flex; align-items:center; gap:6px; font-size:.8rem; font-weight:800; color:var(--rc);
            border-bottom:2px solid var(--rc); padding-bottom:3px; }
-  .thead .ti { font-size:1rem; display:inline-grid; place-items:center; }
-  .thead .ti img { width:1.1em; height:1.1em; object-fit:contain; }
+  .thead .ti { width:28px; height:28px; font-size:1.2rem; display:inline-grid; place-items:center; }
+  .thead .ti img { width:28px; height:28px; object-fit:contain; }
+  .logo-sm { height:34px; width:auto; display:block; }
+  .ph { display:inline-block; width:70%; height:70%; border-radius:50%; background:var(--rc, var(--c, #fff)); }
+  .vkrill { width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(76,201,240,.35), 0 0 16px 4px var(--accent); }
+  .fx.missfx .big-pts { font-size:min(12vw,80px); animation:ptsin .6s .2s both, shake .5s .8s; }
+  .start .logo { display:block; margin:0 auto 18px; max-width:85%; max-height:150px; object-fit:contain; }
   .thead .tpts { margin-left:auto; font-weight:600; color:var(--muted); }
   .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
   .chip { display:inline-flex; align-items:center; gap:4px; font-size:.78rem; padding:2px 9px; border-radius:99px;
@@ -148,7 +154,7 @@
 <div class="bubbles"></div>
 <main>
   <header>
-    <h1 id="title">Poetryillion</h1>
+    <h1 id="title"></h1>
   </header>
   <div id="view"></div>
 </main>
@@ -156,17 +162,19 @@
 <script>
 // ---------- Data ----------
 const TIERS = [
-  // icon = the default picture for this tier (emoji, or an image URL). Each answer can override it in the Edit tab.
-  { name:"Plankton",              pts:10,  icon:"📜" },
-  { name:"(High) Schooler",       pts:30,  icon:"✒️" },
-  { name:"Rare",                  pts:60,  icon:"📖" },
-  { name:"Gio Tier",              pts:85,  icon:"🎭" },
-  { name:"One in a Poetryillion", pts:100, icon:"👑" },
+  // icon = picture file in your repo, next to index.html. File names are case-sensitive on GitHub.
+  { name:"Plankton",              pts:10,  icon:"./plankton.png" },
+  { name:"(High) Schooler",       pts:30,  icon:"./fih.png" },
+  { name:"Rare",                  pts:60,  icon:"./rare.png" },
+  { name:"Gio Tier",              pts:85,  icon:"./Gio.png" },
+  { name:"One in a Poetryillion", pts:100, icon:"./poetryillion.png" },
 ];
 const SAMPLE = {
   title: "Poetryillion",
   seconds: 25,
+  // Questions 3-7 are starter templates: swap in your own poems and answer lists.
   // tier: 0 Plankton, 1 (High) Schooler, 2 Rare, 3 Gio Tier, 4 One in a Poetryillion
+  // Optional per answer: icon:"./mypicture.png"
   questions: [
     { prompt:"Name a literary device in 'The Author To Her Book'", answers:[
       {text:"Assonance",aliases:"",tier:0},
@@ -218,110 +226,112 @@ const SAMPLE = {
       {text:"Apostrophe",aliases:"",tier:3},
       {text:"Onomatopoeia",aliases:"",tier:3},
       {text:"Hyperbaton",aliases:"Inversion, Anastrophe",tier:4}]},
-    { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"Symbol",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-       { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"Symbol",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
-        { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"Symbol",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
-        { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"Symbol",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
-       { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"",tier:0},
-      {text:"0",aliases:"Symbol",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
+    { prompt:"Name a literary device in 'Ozymandias'", answers:[
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Irony",aliases:"",tier:0},
+      {text:"Symbolism",aliases:"Symbol",tier:0},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Metaphor",aliases:"",tier:1},
+      {text:"Volta",aliases:"",tier:2},
+      {text:"Hyperbole",aliases:"",tier:2},
+      {text:"Paradox",aliases:"",tier:2},
+      {text:"Personification",aliases:"",tier:2},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Synecdoche",aliases:"",tier:3},
+      {text:"Frame Narrative",aliases:"Frame Story, Framing Device",tier:3},
+      {text:"Apostrophe",aliases:"",tier:3},
+      {text:"Sibilance",aliases:"",tier:3},
+      {text:"Ekphrasis",aliases:"Ekphrastic",tier:4}]},
+    { prompt:"Name a literary device in 'Sonnet 130'", answers:[
+      {text:"Simile",aliases:"",tier:0},
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Hyperbole",aliases:"",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Irony",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Satire",aliases:"",tier:1},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Volta",aliases:"",tier:2},
+      {text:"Couplet",aliases:"Rhyming Couplet",tier:2},
+      {text:"Parody",aliases:"",tier:2},
+      {text:"Antithesis",aliases:"",tier:2},
+      {text:"Paradox",aliases:"",tier:2},
+      {text:"Petrarchan Conceit",aliases:"Conceit",tier:3},
+      {text:"Iambic Pentameter",aliases:"Pentameter",tier:3},
+      {text:"Caesura",aliases:"",tier:3},
+      {text:"Blazon",aliases:"",tier:3},
+      {text:"Anti-blazon",aliases:"Antiblazon, Anti blazon",tier:4}]},
+    { prompt:"Name a literary device in 'Because I could not stop for Death'", answers:[
+      {text:"Personification",aliases:"",tier:0},
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Symbolism",aliases:"Symbol",tier:0},
+      {text:"Repetition",aliases:"",tier:0},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Irony",aliases:"",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Paradox",aliases:"",tier:2},
+      {text:"Euphemism",aliases:"",tier:2},
+      {text:"Extended Metaphor",aliases:"Conceit",tier:2},
+      {text:"Anaphora",aliases:"",tier:2},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Slant Rhyme",aliases:"Near Rhyme, Half Rhyme, Imperfect Rhyme",tier:3},
+      {text:"Allegory",aliases:"",tier:3},
+      {text:"Dashes",aliases:"Em Dash, Dash",tier:3},
+      {text:"Common Meter",aliases:"Ballad Meter, Hymn Meter, Common Measure",tier:4}]},
+    { prompt:"Name a literary device in 'Dulce et Decorum Est'", answers:[
+      {text:"Simile",aliases:"",tier:0},
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Irony",aliases:"",tier:1},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Repetition",aliases:"",tier:1},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Onomatopoeia",aliases:"",tier:2},
+      {text:"Pathos",aliases:"",tier:2},
+      {text:"Hyperbole",aliases:"",tier:2},
+      {text:"Sibilance",aliases:"",tier:2},
+      {text:"Allusion",aliases:"",tier:3},
+      {text:"Apostrophe",aliases:"Direct Address",tier:3},
+      {text:"Personification",aliases:"",tier:3},
+      {text:"Epizeuxis",aliases:"",tier:4}]},
+    { prompt:"Name a literary device in 'The Road Not Taken'", answers:[
+      {text:"Metaphor",aliases:"",tier:0},
+      {text:"Imagery",aliases:"",tier:0},
+      {text:"Symbolism",aliases:"Symbol",tier:0},
+      {text:"Alliteration",aliases:"",tier:0},
+      {text:"Repetition",aliases:"",tier:0},
+      {text:"Rhyme",aliases:"rhyme scheme",tier:1},
+      {text:"Tone",aliases:"",tier:1},
+      {text:"Diction",aliases:"",tier:1},
+      {text:"Enjambment",aliases:"",tier:1},
+      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Extended Metaphor",aliases:"Conceit",tier:2},
+      {text:"Allegory",aliases:"",tier:2},
+      {text:"Ambiguity",aliases:"",tier:2},
+      {text:"Irony",aliases:"",tier:2},
+      {text:"Caesura",aliases:"",tier:2},
+      {text:"Sibilance",aliases:"",tier:3},
+      {text:"Consonance",aliases:"",tier:3},
+      {text:"Assonance",aliases:"",tier:3},
+      {text:"Iambic Tetrameter",aliases:"Tetrameter",tier:4}]},
   ],
 };
 const S = SAMPLE;
@@ -356,7 +366,20 @@ function findAnswer(q, guess) {
 const REDUCED = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TCOL = ["#9aa0a6", "#7dd3fc", "#ef4444", "#a855f7", "#facc15"];   // keep in sync with --t0..--t4 in the CSS
 const isImg = s => /^(data:image|https?:\/\/|\.{0,2}\/)/.test(s || "");
-const iconHTML = icon => !icon ? "" : isImg(icon) ? `<img src="${esc(icon)}" alt="">` : `<span>${esc(icon)}</span>`;
+const altPaths = src => {            // other places/spellings to try if the exact file isn't found
+  if (!/^\.\//.test(src)) return [];
+  const f = src.slice(2);
+  return [...new Set([`./${f.toLowerCase()}`, `./images/${f}`, `./images/${f.toLowerCase()}`])].filter(x => x !== src);
+};
+const imgTag = (src, cls = "", fbHTML = "") =>
+  `<img${cls ? ` class="${cls}"` : ""} src="${esc(src)}" alt="" data-alt="${esc(altPaths(src).join("|"))}" data-fb="${esc(fbHTML)}" onerror="imgFail(this)">`;
+function imgFail(el) {
+  const next = (el.dataset.alt || "").split("|").filter(Boolean);
+  if (next.length) { const n = next.shift(); el.dataset.alt = next.join("|"); el.src = n; }
+  else el.outerHTML = el.dataset.fb || '<span class="ph"></span>';   // plain colored dot if no picture is found
+}
+const iconHTML = icon => !icon ? "" : isImg(icon) ? imgTag(icon) : `<span>${esc(icon)}</span>`;
+const iconFor = a => iconHTML(a.icon || TIERS[a.tier].icon);
 const iconOf = a => a.icon || TIERS[a.tier].icon;
 const badge = a => `<span class="badge t${a.tier}"><span class="bi">${iconHTML(iconOf(a))}</span>${esc(a.text)} · ${TIERS[a.tier].name}</span>`;
 
@@ -368,7 +391,7 @@ const gauge = d => `
     <div class="vlabel">0 m</div>
     <div class="vtrack">
       <div class="vfill" id="vfill" style="height:${pctOf(d)}"></div>
-      <div class="vkrill" id="vkrill" style="top:${pctOf(d)}">🦐</div>
+      <div class="vkrill" id="vkrill" style="top:${pctOf(d)}"></div>
     </div>
     <div class="vlabel">${maxDepth()} m</div>
   </div>`;
@@ -394,7 +417,7 @@ function renderStart() {
   const n = S.questions.filter(q => q.prompt && q.answers.length).length;
   $("view").innerHTML = `
     <div class="card start">
-      <h2>${esc(S.title)}</h2>
+      ${imgTag("./poetryillion.png", "logo", `<h2>${esc(S.title)}</h2>`)}
       <ol class="howto">
         <li>You get <b>${n} prompts</b>, and <b>${S.seconds} seconds</b> to answer each one.</li>
         <li>Type an answer. The <b>rarer</b> your answer, the more points (meters) you earn.</li>
@@ -412,7 +435,6 @@ function renderPlay() {
   clearInterval(timer);
   document.body.classList.remove("onstart");
   document.querySelectorAll(".fx").forEach(x => x.remove());
-  $("title").textContent = S.title;
   const qs = S.questions.filter(q => q.prompt && q.answers.length);
   if (!qs.length) { $("view").innerHTML = `<div class="card">Add a question in Edit mode first.</div>`; return; }
   if (qi >= qs.length) return showEnd();
@@ -495,7 +517,7 @@ function celebrate(a, pts) {
     <div class="flash"></div>
     <div class="ring"></div><div class="ring" style="animation-delay:.2s"></div><div class="ring" style="animation-delay:.4s"></div>
     <canvas></canvas>
-    <div class="big-icon">${hit ? iconHTML(iconOf(a)) : "⏰"}</div>
+    <div class="big-icon">${hit ? iconFor(a) : ""}</div>
     <div class="big-pts">${hit ? `+<span class="bp">0</span>` : "TIME'S UP"}</div>
     ${hit ? `<div class="tiername">${esc(TIERS[tier].name)}</div>` : ""}`;
   document.body.appendChild(fx);
@@ -553,7 +575,7 @@ function burst(tier, n) {
 
 function showEnd() {
   const frac = depth / maxDepth();
-  const verdict = frac >= 0.65 ? "English Department Award" : frac >= 0.35 ? "AP scholar" : "English is your second language";
+  const verdict = frac >= 0.65 ? "Abyssal explorer" : frac >= 0.35 ? "Deep diver" : "Surface swimmer";
   $("view").innerHTML = `
     <div class="card" style="text-align:center">
       <div class="muted">You reached</div>
@@ -577,6 +599,7 @@ document.querySelector(".bubbles").innerHTML = Array.from({length:14}, () =>
   `<span style="left:${Math.random()*100}%;animation-delay:${-Math.random()*14}s;` +
   `width:${6+Math.random()*12}px;height:${6+Math.random()*12}px"></span>`).join("");
 
+$("title").innerHTML = imgTag("./poetryillion.png", "logo-sm", esc(S.title));
 renderStart();
 </script>
 </body>
