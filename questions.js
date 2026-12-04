@@ -320,7 +320,7 @@ const SAMPLE = {
       {text:"Émilie du Châtelet",aliases:"Emilie du Chatelet; Chatelet",tier:3},
       {text:"Christian Wolff",aliases:"Wolff",tier:3}
     {text:"Phillis Wheatley",aliases:"Wheatley",tier:4},]},
-    { prompt:"Name an American literary movement", answers:[
+    { prompt:"Name an American literary movement, style, or tradition", answers:[
       {text:"Romanticism",aliases:"American Romanticism, Romantic Movement",tier:0},
       {text:"Transcendentalism",aliases:"American Transcendentalism, Transcendentalist Movement",tier:0},
       {text:"Realism",aliases:"American Realism, Literary Realism",tier:0},
