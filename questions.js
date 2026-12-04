@@ -120,6 +120,8 @@ const SAMPLE = {
       {text:"Bathos",aliases:"",tier:3},
       {text:"Ostranenie",aliases:"Defamiliarization",tier:4}]},
     { prompt:"Name an Enlightenment Philosopher or Writer/Poet", answers:[
+      {text:"Anne Bradstreet",aliases:"Bradstreet",tier:0},
+      {text:"John Donne",aliases:"Donne",tier:0},
       {text:"John Locke",aliases:"Locke",tier:0},
       {text:"Voltaire",aliases:"Francois Marie Arouet",tier:0},
       {text:"Jean-Jacques Rousseau",aliases:"Rousseau",tier:0},
