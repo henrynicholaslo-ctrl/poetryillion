@@ -31,9 +31,9 @@ const SAMPLE = {
       {text:"Verbal Irony",aliases:"",tier:2},
       {text:"Situational Irony",aliases:"",tier:2},
       {text:"Heroic Couplet",aliases:"Couplet",tier:2},
-      {text:"Steady Meter",aliases:"Steady Meter and Structure",tier:2}
-      {text:"Iamb,aliases:"",tier:2}
-      {text:"Meter",aliases:"",tier:1}
+      {text:"Steady Meter",aliases:"Steady Meter and Structure",tier:2},
+      {text:"Iamb,aliases:"",tier:2},
+      {text:"Meter",aliases:"",tier:1},
       {text:"Foot",aliases:"",tier:2},
       {text:"Apostrophe",aliases:"",tier:3},
       {text:"Anthropomorphism",aliases:"",tier:3},
