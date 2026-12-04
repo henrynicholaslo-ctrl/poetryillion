@@ -308,7 +308,7 @@ const SAMPLE = {
       {text:"Puritan Literature",aliases:"American Puritanism, Puritan Literary Tradition",tier:2},
       {text:"Colonial American Literature",aliases:"Colonial Literature, Early American Literature",tier:2},
       {text:"Revolutionary Literature",aliases:"American Revolutionary Literature, Revolutionary-era Writing",tier:2},
-      {text:"Enlightenment Literature",aliases:"American Enlightenment Writing, Colonial Enlightenment Literature",tier:2},
+      {text:"Enlightenment Literature",aliases:"American Enlightenment Writing, Colonial Enlightenment Literature, Enlightenment and Restoration",tier:0},
       {text:"Sentimentalism",aliases:"American Sentimentalism, Sentimental Literature",tier:2},
       {text:"American Gothic",aliases:"American Gothic Literature, Gothic Fiction",tier:2},
       {text:"Frontier Literature",aliases:"American Frontier Writing, Frontier Fiction",tier:2},
