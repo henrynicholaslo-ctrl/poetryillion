@@ -6,15 +6,20 @@
 <title>Poetryillion</title>
 <link rel="icon" href="./poetryillion.png">
 <style>
-  .tier-message {
+  .fx .tier-message {
+  position: relative;
   margin: 10px 0 4px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: rgba(255,255,255,.08);
-  border: 1px solid var(--rc);
-  color: var(--fg);
-  font-size: .9rem;
+  background: rgba(255,255,255,.12);
+  border: 1px solid var(--c);
+  color: white;
+  font-size: 1rem;
   font-weight: 600;
+  text-align: center;
+  max-width: 85%;
+  animation: ptsin .6s .15s both;
+}
 }
   :root {
     --bg1:#0b2a44; --bg2:#020c18; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
@@ -188,7 +193,7 @@ const TIERS = [
   { name:"Plankton",              pts:10,  icon:"./plankton.png", message: "The answer everyone blurts out." },
   { name:"(High) Schooler",       pts:30,  icon:"./fih.png", message: "Solid. Smings with the school."},
   { name:"Rare",                  pts:60,  icon:"./rare.png", message: "Genuinely uncommon. Nice pull."},
-  { name:"Gio Tier",              pts:85,  icon:"./Gio.png", messsage: "Well done. At this rate you might become Danielski's favorite."},
+  { name:"Gio Tier",              pts:85,  icon:"./Gio.png", message: "Well done. At this rate you might become Danielski's favorite."},
   { name:"One in a Poetryillion", pts:100, icon:"./poetryillion.png", message: "Wow. I bet even Gio couldn't think of this one." },
 ];
 // Your questions live in questions.js (next to this file). If it has a mistake, the start screen tells you where.
@@ -462,8 +467,21 @@ function celebrate(a, pts, guess = "") {
 <div class="big-icon">${hit ? iconFor(a) : ""}</div>
 ${hit && TIERS[tier].message ? `<div class="tier-message">${esc(TIERS[tier].message)}</div>` : ""}
 <div class="big-pts">${hit ? `+<span class="bp">0</span>` : "TIME'S UP"}</div>
-${hit ? `<div class="tiername">${esc(TIERS[tier].name)}</div>` : ""}
+
+  fx.innerHTML = `
+    <div class="flash"></div>
+    <div class="ring"></div>
+    <div class="ring" style="animation-delay:.2s"></div>
+    <div class="ring" style="animation-delay:.4s"></div>
+    <canvas></canvas>
+    <div class="big-icon">${hit ? iconFor(a) : ""}</div>
+    ${hit && TIERS[tier].message ? `<div class="tier-message">${esc(TIERS[tier].message)}</div>` : ""}
+    ${answerLabel}
+    <div class="big-pts">${hit ? `+<span class="bp">0</span>` : "TIME'S UP"}</div>
+    ${hit ? `<div class="tiername">${esc(TIERS[tier].name)}</div>` : ""}
+  `;
   document.body.appendChild(fx);
+
   if (hit) {
     countUp(fx.querySelector(".bp"), 0, pts, 800);
     if (!REDUCED) confetti(fx.querySelector("canvas"), tier, col);
