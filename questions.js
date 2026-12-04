@@ -491,17 +491,5 @@ const SAMPLE = {
       {text:"Elliptical Poetry Movement",aliases:"Elliptical Poets, Elliptical School",tier:3},
       {text:"San Francisco Renaissance of the 1950s",aliases:"West Coast Literary Renaissance, San Francisco Poetry Renaissance",tier:3}
     {text:"Hard-Boiled Fiction",aliases:"Hardboiled Fiction, American Hard-Boiled Literature",tier:4},]},
-    { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
-    { prompt:"test question", answers:[
-      {text:"0",aliases:"",tier:0},
-      {text:"1",aliases:"",tier:1},
-      {text:"2",aliases:"",tier:2},
-      {text:"3",aliases:"",tier:3},
-      {text:"4",aliases:"",tier:4}]},
   ],
 };
