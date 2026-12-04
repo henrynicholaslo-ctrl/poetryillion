@@ -349,7 +349,6 @@ function renderStart() {
         <li>Not a valid answer? You can <b>try again</b> until time runs out.</li>
         <li>After each prompt you see every possible answer, grouped by rarity.</li>
       </ol>
-      <div class="legend">${TIERS.map((t, i) => `<span class="badge t${i}">${esc(t.name)} · ${t.pts}</span>`).join("")}</div>
       <button id="startBtn" class="primary big">Start diving</button>
     </div>`;
   $("startBtn").onclick = () => renderPlay();
