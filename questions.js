@@ -122,7 +122,7 @@ const SAMPLE = {
       {text:"Aporia",aliases:"",tier:3},
       {text:"Bathos",aliases:"",tier:3},
       {text:"Ostranenie",aliases:"Defamiliarization",tier:4}]},
-    { prompt:"Name an Enlightenment Philosopher", answers:[
+    { prompt:"Name an Enlightenment Philosopher or Writer/Poet", answers:[
       {text:"John Locke",aliases:"Locke",tier:0},
       {text:"Voltaire",aliases:"Francois Marie Arouet",tier:0},
       {text:"Jean-Jacques Rousseau",aliases:"Rousseau",tier:0},
