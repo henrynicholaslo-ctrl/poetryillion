@@ -31,8 +31,9 @@ const SAMPLE = {
       {text:"Verbal Irony",aliases:"",tier:2},
       {text:"Situational Irony",aliases:"",tier:2},
       {text:"Heroic Couplet",aliases:"Couplet",tier:2},
+      {text:"Steady Meter",aliases:"Steady Meter and Structure",tier:2}
       {text:"Iamb,aliases:"",tier:2}
-      {text:"Meter",aliases:"",tier:2}
+      {text:"Meter",aliases:"",tier:1}
       {text:"Foot",aliases:"",tier:2},
       {text:"Apostrophe",aliases:"",tier:3},
       {text:"Anthropomorphism",aliases:"",tier:3},
@@ -54,7 +55,7 @@ const SAMPLE = {
       {text:"Paradox",aliases:"",tier:2},
       {text:"Antithesis",aliases:"",tier:2},
       {text:"Euphemism",aliases:"",tier:2},
-      {text:"Meter",aliases:"",tier:2},
+      {text:"Meter",aliases:"",tier:1},
       {text:"Foot",aliases:"",tier:2},
       {text:"Iamb",aliases:"",tier:2},
       {text:"Poverty Imagery",aliases:"",tier:2},
@@ -63,8 +64,10 @@ const SAMPLE = {
       {text:"Iamb",aliases:"",tier:2},
       {text:"Foot",aliases:"",tier:2},
       {text:"Iamb",aliases:"",tier:2},
+      {text:"Steady Meter",aliases:"Steady Meter and Structure",tier:2},
       {text:"End-stop",aliases:"End stop, End-stops, End Stops",tier:2},
       {text:"Rhetoric",aliases:"",tier:2},
+      {text:"Reliable Tone",aliases:"",tier:2},
       {text:"Scientific Diction",aliases:"",tier:3},
       {text:"Academic Diction",aliases:"",tier:3},
       {text:"Pathetic Fallacy",aliases:"",tier:3},
