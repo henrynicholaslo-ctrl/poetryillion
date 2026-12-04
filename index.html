@@ -6,6 +6,16 @@
 <title>Poetryillion</title>
 <link rel="icon" href="./poetryillion.png">
 <style>
+  .tier-message {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid var(--rc);
+  color: var(--fg);
+  font-size: .9rem;
+  font-weight: 600;
+}
   :root {
     --bg1:#0b2a44; --bg2:#020c18; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
     --fg:#e8f4ff; --muted:#8fb0c9; --accent:#4cc9f0;
@@ -175,11 +185,11 @@ window.removeEventListener("error", window.__qh);   // only watch questions.js w
 // ---------- Data ----------
 const TIERS = [
   // icon = picture file in your repo, next to index.html. File names are case-sensitive on GitHub.
-  { name:"Plankton",              pts:10,  icon:"./plankton.png" },
-  { name:"(High) Schooler",       pts:30,  icon:"./fih.png" },
-  { name:"Rare",                  pts:60,  icon:"./rare.png" },
-  { name:"Gio Tier",              pts:85,  icon:"./Gio.png" },
-  { name:"One in a Poetryillion", pts:100, icon:"./poetryillion.png" },
+  { name:"Plankton",              pts:10,  icon:"./plankton.png", message: "The answer everyone blurts out." },
+  { name:"(High) Schooler",       pts:30,  icon:"./fih.png", message: "Solid. Smings with the school."},
+  { name:"Rare",                  pts:60,  icon:"./rare.png", message: "Genuinely uncommon. Nice pull."},
+  { name:"Gio Tier",              pts:85,  icon:"./Gio.png", messsage: "Well done. At this rate you might become Danielski's favorite."},
+  { name:"One in a Poetryillion", pts:100, icon:"./poetryillion.png", message: "Wow. I bet even Gio couldn't think of this one." },
 ];
 // Your questions live in questions.js (next to this file). If it has a mistake, the start screen tells you where.
 let S = { title: "Poetryillion", seconds: 25, questions: [] };   // filled from questions.js by loadData()
@@ -306,6 +316,7 @@ const answerGroups = (q, hit) => {
       <summary class="thead"><span class="ti">${iconHTML(t.icon)}</span><span>${esc(t.name)}</span>
         <span class="tpts"><span class="cnt">${list.length} ${list.length === 1 ? "answer" : "answers"}</span> · ${t.pts} pts</span></summary>
       <div class="chips">${list.map(x => `<span class="chip${x === hit ? " me" : ""}" data-n="${esc(norm(x.text + " " + (x.aliases || "")))}"${x === hit ? ` style="color:${txt}"` : ""}>${x.icon ? `<span class="ci">${iconHTML(x.icon)}</span>` : ""}${esc(x.text)}</span>`).join("")}</div>
+${t.message ? `<div class="tier-message">${esc(t.message)}</div>` : ""}
     </details>`;
   }).join("")}</div><div id="nomatch" class="muted"></div>`;
 };
