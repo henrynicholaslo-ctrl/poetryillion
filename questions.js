@@ -20,6 +20,8 @@ const SAMPLE = {
       {text:"Repetition",aliases:"",tier:1},
       {text:"Irony",aliases:"",tier:1},
       {text:"Turn",aliases:"Shift, Volta",tier:1},
+      {text:"Slant Rhyme",aliases:"",tier:2}
+      {text:"Perfect Rhyme",aliases:"",tier:2}
       {text:"Paradox",aliases:"",tier:2},
       {text:"Conceit",aliases:"",tier:2},
       {text:"End-stop",aliases:"End stop, End-stops, End Stops",tier:2},
@@ -28,6 +30,10 @@ const SAMPLE = {
       {text:"Pun",aliases:"",tier:2},
       {text:"Verbal Irony",aliases:"",tier:2},
       {text:"Situational Irony",aliases:"",tier:2},
+      {text:"Heroic Couplet",aliases:"Couplet",tier:2}
+      {text:"Iamb,aliases:"",tier:2}
+      {text:"Meter",aliases:"",tier:2}
+      {text:"Foot",aliases:"",tier:2}
       {text:"Apostrophe",aliases:"",tier:3},
       {text:"Anthropomorphism",aliases:"",tier:3},
       {text:"Caesura",aliases:"",tier:3},
@@ -40,7 +46,7 @@ const SAMPLE = {
       {text:"Imagery",aliases:"",tier:1},
       {text:"Symbolism",aliases:"Symbol",tier:1},
       {text:"Rhyme",aliases:"rhyme scheme",tier:1},
-      {text:"Juxtaposition",aliases:"",tier:1},
+      {text:"Juxtaposition",aliases:"Contrast",tier:1},
       {text:"Diction",aliases:"",tier:1},
       {text:"Tone",aliases:"",tier:1},
       {text:"Repetition",aliases:"",tier:1},
@@ -49,6 +55,14 @@ const SAMPLE = {
       {text:"Antithesis",aliases:"",tier:2},
       {text:"Euphemism",aliases:"",tier:2},
       {text:"Meter",aliases:"",tier:2},
+      {text:"Foot",aliases:"",tier:2},
+      {text:"Iamb",aliases:"",tier:2},
+      {text:"Poverty Imagery",aliases:"",tier:2},
+      {text:"Sickness Imagery",aliases:"",tier:2},
+      {text:"Foot",aliases:"",tier:2},
+      {text:"Iamb",aliases:"",tier:2},
+      {text:"Foot",aliases:"",tier:2},
+      {text:"Iamb",aliases:"",tier:2},
       {text:"End-stop",aliases:"End stop, End-stops, End Stops",tier:2},
       {text:"Rhetoric",aliases:"",tier:2},
       {text:"Scientific Diction",aliases:"",tier:3},
@@ -80,6 +94,8 @@ const SAMPLE = {
       {text:"Rhyme",aliases:"rhyme scheme",tier:1},
       {text:"Imagery",aliases:"",tier:1},
       {text:"Turn",aliases:"Shift, Volta",tier:1},
+      {text:"Slant Rhyme",aliases:"",tier:2}
+      {text:"Perfect Rhyme",aliases:"",tier:2}
       {text:"Imperative Tone",aliases:"",tier:2},
       {text:"Allusion",aliases:"",tier:2},
       {text:"Paradox",aliases:"",tier:2},
@@ -88,6 +104,9 @@ const SAMPLE = {
       {text:"Dramatic Irony",aliases:"",tier:2},
       {text:"Antithesis",aliases:"",tier:2},
       {text:"Oxymoron",aliases:"",tier:2},
+      {text:"Meter",aliases:"",tier:2},
+      {text:"Foot",aliases:"",tier:2},
+      {text:"Iamb",aliases:"",tier:2},
       {text:"Slant Rhyme",aliases:"",tier:3},
       {text:"Sibilance",aliases:"",tier:3},
       {text:"Epithet",aliases:"",tier:3},
