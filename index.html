@@ -316,7 +316,7 @@ const answerGroups = (q, hit) => {
       <summary class="thead"><span class="ti">${iconHTML(t.icon)}</span><span>${esc(t.name)}</span>
         <span class="tpts"><span class="cnt">${list.length} ${list.length === 1 ? "answer" : "answers"}</span> · ${t.pts} pts</span></summary>
       <div class="chips">${list.map(x => `<span class="chip${x === hit ? " me" : ""}" data-n="${esc(norm(x.text + " " + (x.aliases || "")))}"${x === hit ? ` style="color:${txt}"` : ""}>${x.icon ? `<span class="ci">${iconHTML(x.icon)}</span>` : ""}${esc(x.text)}</span>`).join("")}</div>
-${t.message ? `<div class="tier-message">${esc(t.message)}</div>` : ""}
+
     </details>`;
   }).join("")}</div><div id="nomatch" class="muted"></div>`;
 };
@@ -459,9 +459,10 @@ function celebrate(a, pts, guess = "") {
     <div class="flash"></div>
     <div class="ring"></div><div class="ring" style="animation-delay:.2s"></div><div class="ring" style="animation-delay:.4s"></div>
     <canvas></canvas>
-    <div class="big-icon">${hit ? iconFor(a) : ""}</div>
-    <div class="big-pts">${hit ? `+<span class="bp">0</span>` : "TIME'S UP"}</div>
-    ${hit ? `<div class="tiername">${esc(TIERS[tier].name)}</div>${answerLabel}` : ""}`;
+<div class="big-icon">${hit ? iconFor(a) : ""}</div>
+${hit && TIERS[tier].message ? `<div class="tier-message">${esc(TIERS[tier].message)}</div>` : ""}
+<div class="big-pts">${hit ? `+<span class="bp">0</span>` : "TIME'S UP"}</div>
+${hit ? `<div class="tiername">${esc(TIERS[tier].name)}</div>` : ""}
   document.body.appendChild(fx);
   if (hit) {
     countUp(fx.querySelector(".bp"), 0, pts, 800);
