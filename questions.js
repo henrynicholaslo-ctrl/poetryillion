@@ -20,8 +20,8 @@ const SAMPLE = {
       {text:"Repetition",aliases:"",tier:1},
       {text:"Irony",aliases:"",tier:1},
       {text:"Turn",aliases:"Shift, Volta",tier:1},
-      {text:"Slant Rhyme",aliases:"",tier:2}
-      {text:"Perfect Rhyme",aliases:"",tier:2}
+      {text:"Slant Rhyme",aliases:"",tier:2},
+      {text:"Perfect Rhyme",aliases:"",tier:2},
       {text:"Paradox",aliases:"",tier:2},
       {text:"Conceit",aliases:"",tier:2},
       {text:"End-stop",aliases:"End stop, End-stops, End Stops",tier:2},
@@ -33,7 +33,7 @@ const SAMPLE = {
       {text:"Heroic Couplet",aliases:"Couplet",tier:2},
       {text:"Iamb,aliases:"",tier:2}
       {text:"Meter",aliases:"",tier:2}
-      {text:"Foot",aliases:"",tier:2}
+      {text:"Foot",aliases:"",tier:2},
       {text:"Apostrophe",aliases:"",tier:3},
       {text:"Anthropomorphism",aliases:"",tier:3},
       {text:"Caesura",aliases:"",tier:3},
