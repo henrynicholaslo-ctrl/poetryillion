@@ -553,14 +553,6 @@ const iconOf = a => a.icon || TIERS[a.tier].icon;
 const badge = a =>
   `<span class="badge t${a.tier}"><span class="bi">${iconHTML(iconOf(a))}</span>${esc(a.text)} · ${TIERS[a.tier].name}</span>`;
 
-// ---------- Loading questions.js ----------
-
-const TIER_FIXES = {
-  "Phillis Wheatley":4,
-  "Hard-Boiled Fiction":4,
-  "Black Arts Movement":2,
-  "Native American Renaissance":2
-};
 
 function repairQuestions(txt) {
   let fixes = 0;
