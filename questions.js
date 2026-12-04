@@ -30,7 +30,7 @@ const SAMPLE = {
       {text:"Pun",aliases:"",tier:2},
       {text:"Verbal Irony",aliases:"",tier:2},
       {text:"Situational Irony",aliases:"",tier:2},
-      {text:"Heroic Couplet",aliases:"Couplet",tier:2}
+      {text:"Heroic Couplet",aliases:"Couplet",tier:2},
       {text:"Iamb,aliases:"",tier:2}
       {text:"Meter",aliases:"",tier:2}
       {text:"Foot",aliases:"",tier:2}
