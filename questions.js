@@ -1,8 +1,3 @@
-// questions.js: all of the game's questions live here.
-// Each answer looks like:  {text:"Caesura", aliases:"alternate spelling, another one", tier:3},
-// tier: 0 Plankton, 1 (High) Schooler, 2 Rare, 3 Gio Tier, 4 One in a Poetryillion
-// Optional per answer: icon:"./mypicture.png"
-// Remember a comma after every answer line, and ]}, at the end of each question.
 const SAMPLE = {
   title: "Poetryillion",
   seconds: 25,
@@ -284,7 +279,6 @@ const SAMPLE = {
       {text:"Henry Home",aliases:"Lord Kames",tier:3},
       {text:"Ottobah Cugoano",aliases:"Cugoano",tier:3},
       {text:"Olaudah Equiano",aliases:"Gustavus Vassa, Equiano",tier:3},
-      {text:"Phillis Wheatley",aliases:"Wheatley",tier:4},
       {text:"Benjamin Banneker",aliases:"Banneker",tier:3},
       {text:"David Walker",aliases:"Walker",tier:3},
       {text:"Jupiter Hammon",aliases:"Hammon",tier:3},
@@ -298,7 +292,8 @@ const SAMPLE = {
       {text:"Anne Robert Jacques Turgot",aliases:"Turgot; A R J Turgot",tier:3},
       {text:"Marquis de Lafayette",aliases:"Lafayette; Gilbert du Motier",tier:3},
       {text:"Émilie du Châtelet",aliases:"Emilie du Chatelet; Chatelet",tier:3},
-      {text:"Christian Wolff",aliases:"Wolff",tier:3}]},
+      {text:"Christian Wolff",aliases:"Wolff",tier:3}
+    {text:"Phillis Wheatley",aliases:"Wheatley",tier:4},]},
     { prompt:"Name an American literary movement", answers:[
       {text:"Romanticism",aliases:"American Romanticism, Romantic Movement",tier:0},
       {text:"Transcendentalism",aliases:"American Transcendentalism, Transcendentalist Movement",tier:0},
@@ -447,7 +442,6 @@ const SAMPLE = {
       {text:"Texas Literary Renaissance",aliases:"Texas Renaissance, Texas Literature Movement",tier:3},
       {text:"Florida Literature",aliases:"Florida Literary Tradition, Floridian Literature",tier:3},
       {text:"New Orleans Renaissance",aliases:"New Orleans Literary Renaissance, Louisiana Literary Renaissance",tier:3},
-      {text:"Hard-Boiled Fiction",aliases:"Hardboiled Fiction, American Hard-Boiled Literature",tier:4},
       {text:"Pulp Fiction",aliases:"American Pulp Literature, Pulp Literary Movement",tier:3},
       {text:"Noir Literature",aliases:"American Noir, Literary Noir",tier:3},
       {text:"Southern Agrarian Poetry",aliases:"Agrarian Poetry, Southern Agrarian Verse",tier:3},
@@ -495,7 +489,8 @@ const SAMPLE = {
       {text:"New Narrative",aliases:"New Narrative Movement, San Francisco New Narrative",tier:3},
       {text:"Post-Confessional Poetry",aliases:"Postconfessional Poetry, Post-Confessional Movement",tier:3},
       {text:"Elliptical Poetry Movement",aliases:"Elliptical Poets, Elliptical School",tier:3},
-      {text:"San Francisco Renaissance of the 1950s",aliases:"West Coast Literary Renaissance, San Francisco Poetry Renaissance",tier:3}]},
+      {text:"San Francisco Renaissance of the 1950s",aliases:"West Coast Literary Renaissance, San Francisco Poetry Renaissance",tier:3}
+    {text:"Hard-Boiled Fiction",aliases:"Hardboiled Fiction, American Hard-Boiled Literature",tier:4},]},
     { prompt:"test question", answers:[
       {text:"0",aliases:"",tier:0},
       {text:"1",aliases:"",tier:1},
